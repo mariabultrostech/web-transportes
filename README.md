@@ -1,10 +1,10 @@
-# Transportes Ejemplo · Web corporativa
+# Transgardea · Web corporativa
 
 Web para una empresa de **transporte de mercancías y logística** con sede en Valencia (España).
 
-> "Transportes Ejemplo" es un nombre provisional. Los datos de contacto, las cifras, la flota y las tarifas de la calculadora son **de ejemplo** hasta tener los datos reales de la empresa.
+> Web de Transgardea S.L. Los datos de contacto, las cifras, la flota y las tarifas de la calculadora son **de ejemplo** hasta tener los datos reales de la empresa.
 
-🔗 **Demo:** [https://TU-USUARIO.github.io/web-transportes/](https://TU-USUARIO.github.io/web-transportes/)
+🔗 **Demo:** [https://mariabultrostech.github.io/web-transportes/](https://mariabultrostech.github.io/web-transportes/)
 
 ![Captura de la web](img/captura.png)
 <!-- Sustituye img/captura.png por una captura real de la web -->
@@ -73,4 +73,4 @@ Y abre http://localhost:8080
 
 ## Autoría
 
-Diseño y desarrollo: [Tu nombre](https://github.com/TU-USUARIO).
+Diseño y desarrollo: [Tu nombre](https://github.com/mariabultrostech).

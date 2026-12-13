@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Transportes Ejemplo — JavaScript
+   Transgardea — JavaScript
    ========================================================================== */
 
 // ---------- Configuración (cambia aquí los datos de la empresa) ----------
 const CONFIG = {
   whatsapp: "34600000000",                       // formato internacional, sin "+"
   email: "info@transportesejemplo.es",
-  nombre: "Transportes Ejemplo",
+  nombre: "Transgardea",
 };
 
 // Tarifas orientativas de la calculadora (sin IVA). Ajústalas con la empresa.
