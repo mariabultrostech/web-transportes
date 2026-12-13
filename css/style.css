@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Transportes Ejemplo — Hoja de estilos
+   Transgardea — Hoja de estilos
    Mobile first: los estilos base son para móvil y se amplían con min-width.
    ========================================================================== */
 
@@ -265,14 +265,14 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
 .acciones-formulario { display: flex; flex-direction: column; gap: 0.75rem; }
 .aviso-formulario { font-size: 0.85rem; color: var(--color-texto-suave); margin: 0; }
 
-/* Resultado de la calculadora */
-.resultado {
-  margin-top: 1.25rem; padding: 1.25rem; border-radius: var(--radio);
-  background: var(--color-primario); color: #fff;
-}
-.resultado[hidden] { display: none; }
-.resultado__precio { font: 700 2rem var(--fuente-titulos); color: var(--color-acento); line-height: 1.1; margin: 0.25rem 0; }
-.resultado p { margin: 0 0 0.5rem; color: rgba(255, 255, 255, 0.85); font-size: 0.9rem; }
+/* En móvil, el formulario de información va primero */
+.panel--primero { order: -1; }
+
+/* Tarjetas de tipo de cliente (inicio) */
+.panel--claro { background: var(--color-fondo); box-shadow: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.panel--claro h3 { margin: 0; }
+.panel--claro p { margin: 0; color: var(--color-texto-suave); }
+.panel--claro .boton { align-self: flex-start; margin-top: auto; }
 
 /* ---------- Preguntas frecuentes ---------- */
 .faq { display: grid; gap: 0.75rem; }
@@ -340,6 +340,8 @@ input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #
 
   .hero { padding: 7rem 0 4rem; }
   .rejilla { grid-template-columns: repeat(3, 1fr); }
+  .rejilla--2 { grid-template-columns: repeat(2, 1fr); }
+  .panel--primero { order: 0; }
   .caracteristicas { grid-template-columns: repeat(4, 1fr); }
   .caracteristicas--3 { grid-template-columns: repeat(3, 1fr); }
   .pasos { grid-template-columns: repeat(4, 1fr); }

@@ -71,10 +71,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Cuánto tardáis en enviar un presupuesto?",
+      "name": "¿Cuánto tardáis en responder?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Respondemos en menos de 24 horas laborables. Para servicios urgentes, llámanos o escríbenos por WhatsApp y te contestamos al momento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Colaboráis con operadores logísticos y agencias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Trabajamos como transportista colaborador para operadores logísticos, agencias y transitarios, con flota propia y la documentación al día. Escríbenos y te enviamos nuestra presentación."
       }
     },
     {
@@ -155,7 +163,7 @@
           <li><a href="empresa.html">Empresa y flota</a></li>
           <li><a href="empleo.html">Trabaja con nosotros</a></li>
           <li><a href="contacto.html" aria-current="page">Contacto</a></li>
-          <li><a class="boton boton--primario" href="presupuesto.html">Pedir presupuesto</a></li>
+          <li><a class="boton boton--primario" href="informacion.html">Pedir información</a></li>
         </ul>
       </nav>
     </div>
@@ -166,7 +174,7 @@
       <div class="contenedor">
         <span class="etiqueta">Contacto</span>
         <h1>Hablemos de tu envío</h1>
-        <p>Llámanos, escríbenos por WhatsApp o usa el formulario. Estamos de lunes a viernes de 8:00 a 19:00, con servicio de urgencias 24 horas.</p>
+        <p>Llámanos, escríbenos por WhatsApp o déjanos tus datos y te llamamos nosotros. Estamos de lunes a viernes de 8:00 a 19:00, con servicio de urgencias 24 horas.</p>
       </div>
     </section>
 
@@ -187,12 +195,17 @@
           <form id="form-contacto" class="formulario" data-envio data-asunto="Consulta desde la web">
             <fieldset>
               <legend>Escríbenos</legend>
-              <div class="campo"><label for="c-nombre">Nombre *</label><input type="text" id="c-nombre" name="nombre" required autocomplete="name"></div>
               <div class="fila-campos">
-                <div class="campo"><label for="c-email">Email *</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
-                <div class="campo"><label for="c-telefono">Teléfono</label><input type="tel" id="c-telefono" name="telefono" autocomplete="tel"></div>
+                <div class="campo"><label for="c-nombre">Nombre *</label><input type="text" id="c-nombre" name="nombre" required autocomplete="name"></div>
+                <div class="campo"><label for="c-empresa">Empresa *</label><input type="text" id="c-empresa" name="empresa" required autocomplete="organization"></div>
               </div>
-              <div class="campo"><label for="c-mensaje">Mensaje *</label><textarea id="c-mensaje" name="mensaje" required></textarea></div>
+              <div class="fila-campos">
+                <div class="campo"><label for="c-telefono">Teléfono *</label><input type="tel" id="c-telefono" name="telefono" required autocomplete="tel"></div>
+                <div class="campo"><label for="c-email">Email *</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
+              </div>
+              <div class="campo"><label for="c-perfil">¿Qué tipo de empresa sois? *</label><select id="c-perfil" name="perfil" required><option value="">Elige una opción</option><option>Empresa que necesita transporte</option><option>Operador logístico, agencia o transitario</option><option>Otro</option></select></div>
+              <div class="campo"><label for="c-servicio">Servicio que te interesa</label><select id="c-servicio" name="servicio"><option value="">Elige una opción</option><option>Carga completa</option><option>Grupaje</option><option>Transporte frigorífico</option><option>Urgente / express</option><option>Transporte internacional</option><option>Almacenaje y logística</option><option>Distribución y última milla</option><option>Aún no lo sé</option></select></div>
+              <div class="campo"><label for="c-mensaje">Cuéntanos brevemente qué necesitas</label><textarea id="c-mensaje" name="mensaje"></textarea></div>
             </fieldset>
             <label class="casilla" for="c-privacidad"><input type="checkbox" id="c-privacidad" required> <span>He leído y acepto la <a href="aviso-legal.html#privacidad">política de privacidad</a>. *</span></label>
             <div class="acciones-formulario">
@@ -212,8 +225,12 @@
         <h2 id="titulo-faq">Resolvemos tus dudas</h2>
         <div class="faq">
           <details>
-            <summary>¿Cuánto tardáis en enviar un presupuesto?</summary>
+            <summary>¿Cuánto tardáis en responder?</summary>
             <p>Respondemos en menos de 24 horas laborables. Para servicios urgentes, llámanos o escríbenos por WhatsApp y te contestamos al momento.</p>
+          </details>
+          <details>
+            <summary>¿Colaboráis con operadores logísticos y agencias?</summary>
+            <p>Sí. Trabajamos como transportista colaborador para operadores logísticos, agencias y transitarios, con flota propia y la documentación al día. Escríbenos y te enviamos nuestra presentación.</p>
           </details>
           <details>
             <summary>¿Cómo puedo saber dónde está mi envío?</summary>

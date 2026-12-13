@@ -2,7 +2,7 @@
 
 Web para una empresa de **transporte de mercancías y logística** con sede en Valencia (España).
 
-> Web de Transgardea S.L. Los datos de contacto, las cifras, la flota y las tarifas de la calculadora son **de ejemplo** hasta tener los datos reales de la empresa.
+> Web de Transgardea S.L. Los datos de contacto, las cifras y la flota son **de ejemplo** hasta tener los datos reales de la empresa.
 
 🔗 **Demo:** [https://mariabultrostech.github.io/web-transportes/](https://mariabultrostech.github.io/web-transportes/)
 
@@ -12,9 +12,9 @@ Web para una empresa de **transporte de mercancías y logística** con sede en V
 ## Funcionalidades
 
 - **Catálogo de servicios**: carga completa, grupaje, frigorífico, urgente, internacional, almacenaje y distribución.
-- **Calculadora de presupuesto orientativo** en JavaScript: según el tipo de servicio, los kilómetros, los palés y los extras. Muestra un rango de precio y copia los datos al formulario.
-- **Formularios sin backend** (presupuesto, contacto y empleo): validación nativa de HTML5 y envío por **WhatsApp** o **email**, que se abren con el mensaje ya redactado.
-- **Preselección de servicio por URL**: `presupuesto.html?servicio=Grupaje`.
+- **Formulario de información sencillo** para captar clientes: nombre, empresa, teléfono, email, tipo de empresa (cargadora u operador logístico), servicio de interés y mensaje opcional.
+- **Formularios sin backend** (información, contacto y empleo): validación nativa de HTML5 y envío por **WhatsApp** o **email**, que se abren con el mensaje ya redactado.
+- **Preselección de servicio por URL**: `informacion.html?servicio=Grupaje` o `informacion.html?perfil=operador`.
 - **Página de empresa** con historia, valores, tabla de flota y zonas de cobertura.
 - **Trabaja con nosotros** con ofertas y formulario de candidatura.
 - **Preguntas frecuentes** con `<details>` (funcionan sin JavaScript).
@@ -39,12 +39,13 @@ web-transportes/
 ├── index.html          Inicio: servicios, ventajas, proceso, sectores
 ├── servicios.html      Servicios en detalle
 ├── empresa.html        Historia, valores, flota y cobertura
-├── presupuesto.html    Calculadora + formulario de presupuesto
+├── informacion.html    Formulario de solicitud de información
+├── presupuesto.html    Redirección a informacion.html (enlace antiguo)
 ├── empleo.html         Ofertas y formulario de candidatura
 ├── contacto.html       Datos, formulario y preguntas frecuentes
 ├── aviso-legal.html    Aviso legal, privacidad y cookies
 ├── css/style.css       Estilos (colores y tipografías en :root)
-├── js/main.js          Configuración, calculadora, formularios y menú
+├── js/main.js          Configuración, formularios y menú
 └── img/                Favicon e imágenes
 ```
 
@@ -53,7 +54,6 @@ web-transportes/
 | Qué | Dónde |
 |---|---|
 | Nombre, WhatsApp y email | Objeto `CONFIG` en `js/main.js` y textos de los HTML |
-| Tarifas de la calculadora | Objetos `TARIFAS` y `EXTRAS` en `js/main.js` |
 | Colores y tipografías | Variables en `:root` de `css/style.css` |
 | Fotos | Ahora son de [Unsplash](https://unsplash.com); sustituir por fotos reales en `img/` |
 

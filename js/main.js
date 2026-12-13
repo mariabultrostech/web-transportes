@@ -9,25 +9,12 @@ const CONFIG = {
   nombre: "Transgardea",
 };
 
-// Tarifas orientativas de la calculadora (sin IVA). Ajústalas con la empresa.
-const TARIFAS = {
-  completa:    { nombre: "Carga completa",       base: 120, porKm: 1.3 },
-  grupaje:     { nombre: "Grupaje",              base: 45,  porPale: 15, porPaleKm: 0.09 },
-  frigorifico: { nombre: "Transporte frigorífico", base: 150, porKm: 1.55 },
-  urgente:     { nombre: "Urgente / express",    base: 40,  porKm: 0.85 },
-};
-const EXTRAS = { plataforma: 40, seguroPorcentaje: 0.03, finDeSemanaPorcentaje: 0.2 };
-const MARGEN = 0.1; // se muestra un rango de ±10 %
-
 // ---------- Utilidades ----------
 const enlaceWhatsApp = (mensaje) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 
 const enlaceEmail = (asunto, cuerpo) =>
   `mailto:${CONFIG.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-
-const euros = (n) =>
-  n.toLocaleString("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 // ---------- Enlaces de WhatsApp con mensaje ----------
 document.querySelectorAll("[data-whatsapp]").forEach((enlace) => {
@@ -56,69 +43,6 @@ if (menuBoton && nav) {
     if (e.key === "Escape" && nav.classList.contains("abierto")) {
       cerrarMenu();
       menuBoton.focus();
-    }
-  });
-}
-
-// ---------- Calculadora de presupuesto orientativo ----------
-const calculadora = document.getElementById("calculadora");
-
-function calcularPrecio({ tipo, km, pales, plataforma, seguro, finDeSemana }) {
-  const t = TARIFAS[tipo];
-  let precio =
-    tipo === "grupaje"
-      ? t.base + pales * (t.porPale + t.porPaleKm * km)
-      : t.base + t.porKm * km;
-
-  if (plataforma) precio += EXTRAS.plataforma;
-  if (finDeSemana) precio *= 1 + EXTRAS.finDeSemanaPorcentaje;
-  if (seguro) precio *= 1 + EXTRAS.seguroPorcentaje;
-
-  return { min: precio * (1 - MARGEN), max: precio * (1 + MARGEN) };
-}
-
-if (calculadora) {
-  const campoPales = calculadora.querySelector("#calc-pales");
-  const grupoPales = campoPales.closest(".campo");
-  const resultado = document.getElementById("calc-resultado");
-
-  // El número de palés solo importa en grupaje.
-  const actualizarPales = () => {
-    const esGrupaje = calculadora.tipo.value === "grupaje";
-    grupoPales.hidden = !esGrupaje;
-    campoPales.required = esGrupaje;
-  };
-  calculadora.tipo.addEventListener("change", actualizarPales);
-  actualizarPales();
-
-  calculadora.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const datos = {
-      tipo: calculadora.tipo.value,
-      km: Number(calculadora.km.value),
-      pales: Number(campoPales.value) || 1,
-      plataforma: calculadora.plataforma.checked,
-      seguro: calculadora.seguro.checked,
-      finDeSemana: calculadora.finDeSemana.checked,
-    };
-    const { min, max } = calcularPrecio(datos);
-
-    resultado.querySelector(".resultado__precio").textContent = `${euros(min)} – ${euros(max)}`;
-    resultado.hidden = false;
-
-    // Rellena el formulario de presupuesto con estos datos.
-    const form = document.getElementById("form-presupuesto");
-    if (form) {
-      form.servicio.value = TARIFAS[datos.tipo].nombre;
-      const resumen = [
-        `Distancia aproximada: ${datos.km} km`,
-        datos.tipo === "grupaje" ? `Palés: ${datos.pales}` : "",
-        datos.plataforma ? "Necesito plataforma elevadora" : "",
-        datos.seguro ? "Quiero seguro adicional" : "",
-        datos.finDeSemana ? "Servicio en fin de semana" : "",
-        `Estimación de la web: ${euros(min)} – ${euros(max)} (sin IVA)`,
-      ].filter(Boolean).join("\n");
-      form.mensaje.value = resumen;
     }
   });
 }
@@ -161,13 +85,20 @@ document.querySelectorAll("form[data-envio]").forEach((form) => {
   });
 });
 
-// ---------- Servicio preseleccionado desde la URL ----------
-// Los botones "Pedir presupuesto" de servicios.html enlazan a
-// presupuesto.html?servicio=Grupaje, y aquí se marca esa opción.
-const servicioURL = new URLSearchParams(window.location.search).get("servicio");
-const selectServicio = document.querySelector("#form-presupuesto select[name='servicio']");
-if (servicioURL && selectServicio) {
-  selectServicio.value = servicioURL;
+// ---------- Opciones preseleccionadas desde la URL ----------
+// Los botones de la web enlazan, por ejemplo, a informacion.html?servicio=Grupaje
+// o informacion.html?perfil=operador, y aquí se marca esa opción en el formulario.
+const parametros = new URLSearchParams(window.location.search);
+const formInfo = document.getElementById("form-informacion");
+const PERFILES = {
+  empresa: "Empresa que necesita transporte",
+  operador: "Operador logístico, agencia o transitario",
+};
+if (formInfo) {
+  const servicio = parametros.get("servicio");
+  const perfil = PERFILES[parametros.get("perfil")];
+  if (servicio) formInfo.servicio.value = servicio;
+  if (perfil) formInfo.perfil.value = perfil;
 }
 
 // ---------- Año actual en el pie ----------
